@@ -1,4 +1,8 @@
-package com.studentApp.enum
+package com.studentApp.enum;
 
-enum class Department {
+public enum class Department {
+    CSE,
+    ISE,
+    ECE,
+    MECHANICAL
 }
