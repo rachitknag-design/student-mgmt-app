@@ -2,14 +2,11 @@ pipeline {
 
     agent any
 
-    stages {
+    tools {
+        maven 'Maven'
+    }
 
-        stage('Checkout') {
-            steps {
-                echo 'Checking out source code...'
-                checkout scm
-            }
-        }
+    stages {
 
         stage('Build') {
             steps {
@@ -31,16 +28,16 @@ pipeline {
                 bat 'mvn jacoco:report'
             }
         }
-
     }
 
     post {
 
         always {
-            junit 'target/surefire-reports/*.xml'
+            junit allowEmptyResults: true,
+                    testResults: 'target/surefire-reports/*.xml'
 
             archiveArtifacts artifacts: 'target/site/jacoco/**',
-                             allowEmptyArchive: true
+                    allowEmptyArchive: true
         }
 
         success {
@@ -48,7 +45,7 @@ pipeline {
         }
 
         failure {
-            echo 'CI Pipeline failed. Check the console output.'
+            echo 'CI Pipeline failed. Check console output.'
         }
     }
 }
