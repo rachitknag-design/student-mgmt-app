@@ -3,28 +3,31 @@ pipeline {
     agent any
 
     tools {
-        maven 'Maven'
+        maven 'Maven-3.10.3'
     }
 
     stages {
 
         stage('Build') {
             steps {
-                echo 'Building Maven project...'
+                echo 'Building Student Management System...'
+
                 bat 'mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Executing JUnit tests...'
+                echo 'Executing JUnit 5 test cases...'
+
                 bat 'mvn test'
             }
         }
 
         stage('Code Coverage') {
             steps {
-                echo 'Generating JaCoCo report...'
+                echo 'Generating JaCoCo code coverage report...'
+
                 bat 'mvn jacoco:report'
             }
         }
@@ -33,19 +36,32 @@ pipeline {
     post {
 
         always {
-            junit allowEmptyResults: true,
-                    testResults: 'target/surefire-reports/*.xml'
+            echo 'Publishing test results...'
 
-            archiveArtifacts artifacts: 'target/site/jacoco/**',
+            junit(
+                    allowEmptyResults: true,
+                    testResults: 'target/surefire-reports/*.xml'
+            )
+
+            echo 'Archiving JaCoCo coverage report...'
+
+            archiveArtifacts(
+                    artifacts: 'target/site/jacoco/**',
                     allowEmptyArchive: true
+            )
         }
 
         success {
-            echo 'CI Pipeline executed successfully!'
+            echo '======================================'
+            echo 'CI PIPELINE EXECUTED SUCCESSFULLY!'
+            echo '======================================'
         }
 
         failure {
-            echo 'CI Pipeline failed. Check console output.'
+            echo '======================================'
+            echo 'CI PIPELINE FAILED!'
+            echo 'Check Console Output for errors.'
+            echo '======================================'
         }
     }
 }
