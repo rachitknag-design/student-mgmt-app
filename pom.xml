@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.easybytes</groupId>
+    <groupId>com.studentApp</groupId>
     <artifactId>student-mgmt-app</artifactId>
     <version>1.0-SNAPSHOT</version>
 
@@ -16,11 +16,6 @@
     </properties>
 
 <dependencies>
-    <dependency>
-        <groupId>org.jetbrains.kotlin</groupId>
-        <artifactId>kotlin-stdlib-jdk8</artifactId>
-        <version>${kotlin.version}</version>
-    </dependency>
     <dependency>
         <groupId>org.jetbrains.kotlin</groupId>
         <artifactId>kotlin-test</artifactId>
@@ -41,6 +36,12 @@
         <groupId>org.junit.jupiter</groupId>
         <artifactId>junit-jupiter</artifactId>
         <version>5.12.2</version>
+        <scope>test</scope>
+    </dependency>
+    <dependency>
+        <groupId>org.mockito</groupId>
+        <artifactId>mockito-junit-jupiter</artifactId>
+        <version>5.18.0</version>
         <scope>test</scope>
     </dependency>
 </dependencies>
@@ -99,6 +100,38 @@
                     </goals>
                 </execution>
             </executions>
+        </plugin>
+
+        <plugin>
+            <groupId>org.jacoco</groupId>
+            <artifactId>jacoco-maven-plugin</artifactId>
+            <version>0.8.14</version>
+
+            <executions>
+                <execution>
+                    <goals>
+                        <goal>prepare-agent</goal>
+                    </goals>
+                </execution>
+
+                <execution>
+                    <id>report</id>
+                    <phase>verify</phase>
+                    <goals>
+                        <goal>report</goal>
+                    </goals>
+                </execution>
+            </executions>
+
+            <configuration>
+                <excludes>
+                    <exclude>com/studentApp/model/**</exclude>
+                    <exclude>com/studentApp/dto/**</exclude>
+                    <exclude>com/studentApp/enum/**</exclude>
+                    <exclude>com/studentApp/exception/**</exclude>
+                    <exclude>com/studentApp/dao/**</exclude>
+                </excludes>
+            </configuration>
         </plugin>
     </plugins>
 </build>
